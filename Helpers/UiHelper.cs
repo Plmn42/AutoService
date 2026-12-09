@@ -11,16 +11,6 @@ namespace AutoService.Helpers
 
     public static class UiHelper
     {
-        private static readonly float Scale = GetScale();
-
-        private static float GetScale()
-        {
-            using var g = Graphics.FromHwnd(IntPtr.Zero);
-            return g.DpiX / 96f;
-        }
-
-        public static int Px(int value) => (int)Math.Round(value * Scale);
-
         public static void ShowError(string message) =>
             MessageBox.Show(message, "Грешка", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
@@ -68,21 +58,6 @@ namespace AutoService.Helpers
             return value;
         }
 
-        public static DataGridView CreateGrid() => new DataGridView
-        {
-            Dock = DockStyle.Fill,
-            ReadOnly = true,
-            AllowUserToAddRows = false,
-            AllowUserToDeleteRows = false,
-            AllowUserToResizeRows = false,
-            MultiSelect = false,
-            SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-            AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
-            ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize,
-            RowHeadersVisible = false,
-            BackgroundColor = SystemColors.Window
-        };
-
         public static void HideColumn(DataGridView grid, string name)
         {
             var column = grid.Columns[name];
@@ -98,87 +73,6 @@ namespace AutoService.Helpers
             if (column != null)
             {
                 column.DefaultCellStyle.Format = format;
-            }
-        }
-
-        public static FlowLayoutPanel CreateBar(DockStyle dock = DockStyle.Top) => new FlowLayoutPanel
-        {
-            Dock = dock,
-            AutoSize = true,
-            AutoSizeMode = AutoSizeMode.GrowAndShrink,
-            WrapContents = true,
-            FlowDirection = FlowDirection.LeftToRight,
-            Padding = new Padding(Px(8), Px(6), Px(8), Px(6))
-        };
-
-        public static Label BarLabel(string text) => new Label
-        {
-            Text = text,
-            AutoSize = true,
-            Margin = new Padding(Px(3), Px(9), Px(6), Px(3))
-        };
-
-        public static T BarItem<T>(FlowLayoutPanel bar, T control, int width = 0) where T : Control
-        {
-            if (width > 0)
-            {
-                control.Width = Px(width);
-            }
-            control.Margin = new Padding(Px(3), Px(6), Px(12), Px(3));
-            bar.Controls.Add(control);
-            return control;
-        }
-
-        public static Button BarButton(FlowLayoutPanel bar, string text, EventHandler onClick)
-        {
-            var button = new Button
-            {
-                Text = text,
-                AutoSize = true,
-                AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                Padding = new Padding(Px(10), Px(3), Px(10), Px(3)),
-                Margin = new Padding(Px(3)),
-                MinimumSize = new Size(0, Px(32))
-            };
-            button.Click += onClick;
-            bar.Controls.Add(button);
-            return button;
-        }
-
-        public static TableLayoutPanel CreateFieldGrid()
-        {
-            var table = new TableLayoutPanel
-            {
-                Dock = DockStyle.Bottom,
-                AutoSize = true,
-                AutoSizeMode = AutoSizeMode.GrowAndShrink,
-                ColumnCount = 4,
-                Padding = new Padding(Px(8), Px(6), Px(8), 0)
-            };
-            table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-            table.ColumnStyles.Add(new ColumnStyle(SizeType.AutoSize));
-            table.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50));
-            return table;
-        }
-
-        public static void AddField(TableLayoutPanel table, string label, Control input, int col, int row, int colSpan = 1)
-        {
-            var caption = new Label
-            {
-                Text = label,
-                AutoSize = true,
-                Anchor = AnchorStyles.Left,
-                Margin = new Padding(Px(3), Px(6), Px(8), Px(6))
-            };
-            input.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            input.Margin = new Padding(Px(3), Px(4), Px(16), Px(4));
-
-            table.Controls.Add(caption, col, row);
-            table.Controls.Add(input, col + 1, row);
-            if (colSpan > 1)
-            {
-                table.SetColumnSpan(input, colSpan);
             }
         }
 

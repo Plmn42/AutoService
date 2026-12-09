@@ -4,96 +4,46 @@ using AutoService.Services;
 
 namespace AutoService.Forms
 {
-    public class ClientsForm : UserControl
+    public partial class ClientsForm : UserControl
     {
         private readonly ClientService _service = new();
 
-        private readonly TextBox _txtSearch = new();
-        private readonly DataGridView _grid = UiHelper.CreateGrid();
-        private readonly TextBox _txtName = new();
-        private readonly TextBox _txtPhone = new();
-        private readonly TextBox _txtEmail = new();
-
         public ClientsForm()
         {
-            var top = UiHelper.CreateBar();
-            top.Controls.Add(UiHelper.BarLabel("Търсене (име или телефон):"));
-            UiHelper.BarItem(top, _txtSearch, 220);
-            UiHelper.BarButton(top, "Търси", (s, e) => LoadData());
-            UiHelper.BarButton(top, "Покажи всички", (s, e) =>
-            {
-                _txtSearch.Text = "";
-                LoadData();
-            });
-            _txtSearch.KeyDown += (s, e) =>
-            {
-                if (e.KeyCode == Keys.Enter)
-                {
-                    e.SuppressKeyPress = true;
-                    LoadData();
-                }
-            };
-
-            var fields = UiHelper.CreateFieldGrid();
-            UiHelper.AddField(fields, "Име:", _txtName, 0, 0);
-            UiHelper.AddField(fields, "Телефон:", _txtPhone, 2, 0);
-            UiHelper.AddField(fields, "E-mail:", _txtEmail, 0, 1);
-
-            var buttons = UiHelper.CreateBar(DockStyle.Bottom);
-            UiHelper.BarButton(buttons, "Нов (изчисти)", (s, e) => ClearForm());
-            UiHelper.BarButton(buttons, "Добави", (s, e) => OnAdd());
-            UiHelper.BarButton(buttons, "Запази промени", (s, e) => OnSave());
-            UiHelper.BarButton(buttons, "Изтрий", (s, e) => OnDelete());
-
-            Controls.Add(_grid);
-            Controls.Add(fields);
-            Controls.Add(buttons);
-            Controls.Add(top);
-            _grid.BringToFront();
-
-            _grid.SelectionChanged += (s, e) => FillFromSelection();
-            Load += (s, e) => LoadData();
+            InitializeComponent();
         }
 
         private ClientRow? SelectedRow =>
-            _grid.SelectedRows.Count > 0 ? _grid.SelectedRows[0].DataBoundItem as ClientRow : null;
+            grid.SelectedRows.Count > 0 ? grid.SelectedRows[0].DataBoundItem as ClientRow : null;
 
-        private void LoadData()
+        private void ClientsForm_Load(object? sender, EventArgs e)
         {
-            UiHelper.TryRun(() =>
+            if (DesignMode) return;
+            LoadData();
+        }
+
+        private void btnSearch_Click(object? sender, EventArgs e) => LoadData();
+
+        private void btnShowAll_Click(object? sender, EventArgs e)
+        {
+            txtSearch.Text = "";
+            LoadData();
+        }
+
+        private void txtSearch_KeyDown(object? sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
             {
-                _grid.DataSource = _service.Search(_txtSearch.Text);
-                UiHelper.HideColumn(_grid, "Id");
-            });
+                e.SuppressKeyPress = true;
+                LoadData();
+            }
         }
 
-        private void FillFromSelection()
-        {
-            var row = SelectedRow;
-            if (row == null) return;
+        private void grid_SelectionChanged(object? sender, EventArgs e) => FillFromSelection();
 
-            _txtName.Text = row.FullName;
-            _txtPhone.Text = row.Phone;
-            _txtEmail.Text = row.Email;
-        }
+        private void btnNew_Click(object? sender, EventArgs e) => ClearForm();
 
-        private void ClearForm()
-        {
-            _grid.ClearSelection();
-            _txtName.Text = "";
-            _txtPhone.Text = "";
-            _txtEmail.Text = "";
-            _txtName.Focus();
-        }
-
-        private Client ReadForm() => new Client
-        {
-            FullName = _txtName.Text.Trim(),
-            Phone = _txtPhone.Text.Trim(),
-            Email = string.IsNullOrWhiteSpace(_txtEmail.Text) ? null : _txtEmail.Text.Trim()
-        };
-
-        private void OnAdd()
+        private void btnAdd_Click(object? sender, EventArgs e)
         {
             if (UiHelper.TryRun(() => _service.Add(ReadForm())))
             {
@@ -103,7 +53,7 @@ namespace AutoService.Forms
             }
         }
 
-        private void OnSave()
+        private void btnSave_Click(object? sender, EventArgs e)
         {
             var selected = SelectedRow;
             if (selected == null)
@@ -125,7 +75,7 @@ namespace AutoService.Forms
             }
         }
 
-        private void OnDelete()
+        private void btnDelete_Click(object? sender, EventArgs e)
         {
             var selected = SelectedRow;
             if (selected == null)
@@ -145,5 +95,40 @@ namespace AutoService.Forms
                 ClearForm();
             }
         }
+
+        private void LoadData()
+        {
+            UiHelper.TryRun(() =>
+            {
+                grid.DataSource = _service.Search(txtSearch.Text);
+                UiHelper.HideColumn(grid, "Id");
+            });
+        }
+
+        private void FillFromSelection()
+        {
+            var row = SelectedRow;
+            if (row == null) return;
+
+            txtName.Text = row.FullName;
+            txtPhone.Text = row.Phone;
+            txtEmail.Text = row.Email;
+        }
+
+        private void ClearForm()
+        {
+            grid.ClearSelection();
+            txtName.Text = "";
+            txtPhone.Text = "";
+            txtEmail.Text = "";
+            txtName.Focus();
+        }
+
+        private Client ReadForm() => new Client
+        {
+            FullName = txtName.Text.Trim(),
+            Phone = txtPhone.Text.Trim(),
+            Email = string.IsNullOrWhiteSpace(txtEmail.Text) ? null : txtEmail.Text.Trim()
+        };
     }
 }
