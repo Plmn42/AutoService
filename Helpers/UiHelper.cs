@@ -2,7 +2,6 @@ using System.Globalization;
 
 namespace AutoService.Helpers
 {
-    // Елемент за ComboBox: Id (скрита стойност) + Text (това, което се вижда).
     public class ComboItem
     {
         public int Id { get; set; }
@@ -10,12 +9,8 @@ namespace AutoService.Helpers
         public override string ToString() => Text;
     }
 
-    // Общи помощни методи за всички екрани (съобщения, парсване, създаване на контроли).
     public static class UiHelper
     {
-        // ---------- Мащабиране ----------
-        // Windows може да увеличава екрана (125%, 150%...). Всички фиксирани размери
-        // минават през Px(), за да растат заедно с шрифта и да няма отрязан текст.
         private static readonly float Scale = GetScale();
 
         private static float GetScale()
@@ -26,7 +21,6 @@ namespace AutoService.Helpers
 
         public static int Px(int value) => (int)Math.Round(value * Scale);
 
-        // ---------- Съобщения ----------
         public static void ShowError(string message) =>
             MessageBox.Show(message, "Грешка", MessageBoxButtons.OK, MessageBoxIcon.Error);
 
@@ -36,7 +30,6 @@ namespace AutoService.Helpers
         public static bool Confirm(string message) =>
             MessageBox.Show(message, "Потвърждение", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
 
-        // Изпълнява действие и показва ясно съобщение при грешка. Връща true при успех.
         public static bool TryRun(Action action)
         {
             try
@@ -56,7 +49,6 @@ namespace AutoService.Helpers
             }
         }
 
-        // ---------- Парсване на числа ----------
         public static int ParseInt(string text, string field)
         {
             if (string.IsNullOrWhiteSpace(text))
@@ -76,7 +68,6 @@ namespace AutoService.Helpers
             return value;
         }
 
-        // ---------- Таблица ----------
         public static DataGridView CreateGrid() => new DataGridView
         {
             Dock = DockStyle.Fill,
@@ -110,8 +101,6 @@ namespace AutoService.Helpers
             }
         }
 
-        // ---------- Ленти (етикети, полета и бутони един до друг) ----------
-        // Лентата сама се оразмерява по съдържанието и пренася на нов ред, ако не се събира.
         public static FlowLayoutPanel CreateBar(DockStyle dock = DockStyle.Top) => new FlowLayoutPanel
         {
             Dock = dock,
@@ -156,7 +145,6 @@ namespace AutoService.Helpers
             return button;
         }
 
-        // ---------- Таблица с полета: етикет | поле | етикет | поле ----------
         public static TableLayoutPanel CreateFieldGrid()
         {
             var table = new TableLayoutPanel
@@ -174,8 +162,6 @@ namespace AutoService.Helpers
             return table;
         }
 
-        // Добавя етикет в колона col и полето до него в col + 1.
-        // colSpan > 1 разтяга полето върху повече колони (за дълги полета като "Описание").
         public static void AddField(TableLayoutPanel table, string label, Control input, int col, int row, int colSpan = 1)
         {
             var caption = new Label

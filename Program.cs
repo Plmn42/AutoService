@@ -12,7 +12,6 @@ namespace AutoService
 
             try
             {
-                // Създава базата и таблиците, ако ги няма, и добавя тестовите данни.
                 using var db = new AppDbContext();
                 db.Database.EnsureCreated();
                 SeedData.Seed(db);

@@ -3,8 +3,6 @@ using AutoService.Models;
 
 namespace AutoService.Services
 {
-    // "Row" класовете са това, което виждаме в таблиците (DataGridView).
-    // [DisplayName] е заглавието на колоната, [Browsable(false)] скрива свойството.
 
     public class ClientRow
     {
@@ -37,7 +35,6 @@ namespace AutoService.Services
         [Browsable(false)] public RepairStatus StatusValue { get; set; }
     }
 
-    // Ред за справките (ремонт + кола + клиент)
     public class ReportRow
     {
         [DisplayName("Дата")] public DateTime Date { get; set; }

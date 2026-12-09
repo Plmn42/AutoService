@@ -5,7 +5,6 @@ using AutoService.Services;
 
 namespace AutoService.Forms
 {
-    // Ремонти: история за избран автомобил, добавяне, редакция и смяна на статус.
     public class RepairsForm : UserControl
     {
         private readonly RepairService _service = new();

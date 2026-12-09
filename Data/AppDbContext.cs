@@ -6,7 +6,6 @@ namespace AutoService.Data
 {
     public class AppDbContext : DbContext
     {
-        // SQL Server LocalDB идва с Visual Studio. Базата AutoServiceDb се създава автоматично.
         public const string ConnectionString =
             @"Server=(localdb)\MSSQLLocalDB;Database=AutoServiceDb;Trusted_Connection=True;TrustServerCertificate=True;";
 
@@ -31,14 +30,14 @@ namespace AutoService.Data
             b.Entity<Car>(e =>
             {
                 e.Property(x => x.PlateNumber).IsRequired().HasMaxLength(15);
-                e.HasIndex(x => x.PlateNumber).IsUnique();          // регистрационният номер е уникален
+                e.HasIndex(x => x.PlateNumber).IsUnique();
                 e.Property(x => x.Make).IsRequired().HasMaxLength(50);
                 e.Property(x => x.Model).IsRequired().HasMaxLength(50);
 
                 e.HasOne(x => x.Client)
                     .WithMany(c => c.Cars)
                     .HasForeignKey(x => x.ClientId)
-                    .OnDelete(DeleteBehavior.Restrict);             // клиент с коли не може да се изтрие
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             b.Entity<Repair>(e =>
@@ -53,7 +52,6 @@ namespace AutoService.Data
             });
         }
 
-        // Записва промените и превежда грешките на базата в разбираемо съобщение.
         public void SaveChangesSafe()
         {
             try

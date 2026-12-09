@@ -6,7 +6,6 @@ namespace AutoService.Services
 {
     public class RepairService
     {
-        // История на всички ремонти за един автомобил (най-новите първи).
         public List<RepairRow> ForCar(int carId)
         {
             using var db = new AppDbContext();
@@ -38,7 +37,6 @@ namespace AutoService.Services
             db.SaveChangesSafe();
         }
 
-        // Редакция на ремонта, включително смяна на статуса.
         public void Update(Repair repair)
         {
             Validate(repair);

@@ -2,12 +2,8 @@ using AutoService.Helpers;
 
 namespace AutoService.Forms
 {
-    // Единственият прозорец на приложението.
-    // Главното меню и екраните (Клиенти, Автомобили, Ремонти, Справки) се сменят в него.
-    // Бутонът "Назад" връща към главното меню.
     public class MainForm : Form
     {
-        // Горна лента: бутон "Назад" и заглавие. Оразмерява се по съдържанието.
         private readonly Panel _header = new() { Dock = DockStyle.Top, Height = UiHelper.Px(64) };
         private readonly Panel _content = new() { Dock = DockStyle.Fill };
         private readonly Button _btnBack = new()
@@ -37,7 +33,7 @@ namespace AutoService.Forms
             AutoSizeMode = AutoSizeMode.GrowAndShrink
         };
 
-        private UserControl? _current;   // екранът, който се показва в момента
+        private UserControl? _current;
 
         public MainForm()
         {
@@ -50,7 +46,6 @@ namespace AutoService.Forms
             _header.Controls.Add(_btnBack);
             _header.Controls.Add(_lblTitle);
 
-            // Главно меню (бутоните са в средата на прозореца)
             AddMenuButton("Клиенти", () => new ClientsForm());
             AddMenuButton("Автомобили", CreateCarsScreen);
             AddMenuButton("Ремонти", () => new RepairsForm());
@@ -88,7 +83,6 @@ namespace AutoService.Forms
             _menuButtons.Controls.Add(button);
         }
 
-        // Екранът с автомобили може да поиска да отвори ремонтите на избран автомобил.
         private UserControl CreateCarsScreen()
         {
             var cars = new CarsForm();
@@ -103,7 +97,6 @@ namespace AutoService.Forms
             _menuButtons.Top = Math.Max(0, (_menu.Height - _menuButtons.Height) / 2);
         }
 
-        // Показва екран на мястото на менюто (или на предишния екран).
         private void Open(string title, UserControl screen)
         {
             CloseCurrent();

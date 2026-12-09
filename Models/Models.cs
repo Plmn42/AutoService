@@ -1,14 +1,12 @@
 namespace AutoService.Models
 {
-    // Статусите на един ремонт. В базата се пазят като числа (0, 1, 2).
     public enum RepairStatus
     {
-        Received = 0,   // Приет
-        InRepair = 1,   // В ремонт
-        Done = 2        // Готов
+        Received = 0,
+        InRepair = 1,
+        Done = 2
     }
 
-    // Помощен клас за ComboBox със статуси (стойност + текст за показване).
     public class StatusItem
     {
         public RepairStatus Value { get; set; }
@@ -17,7 +15,6 @@ namespace AutoService.Models
 
     public static class RepairStatusExtensions
     {
-        // Превежда статуса на български за показване в интерфейса.
         public static string ToText(this RepairStatus status) => status switch
         {
             RepairStatus.Received => "Приет",
@@ -32,7 +29,6 @@ namespace AutoService.Models
                 .ToList();
     }
 
-    // Таблица Clients
     public class Client
     {
         public int Id { get; set; }
@@ -43,7 +39,6 @@ namespace AutoService.Models
         public List<Car> Cars { get; set; } = new();
     }
 
-    // Таблица Cars (външен ключ към Clients)
     public class Car
     {
         public int Id { get; set; }
@@ -59,7 +54,6 @@ namespace AutoService.Models
         public List<Repair> Repairs { get; set; } = new();
     }
 
-    // Таблица Repairs (външен ключ към Cars)
     public class Repair
     {
         public int Id { get; set; }

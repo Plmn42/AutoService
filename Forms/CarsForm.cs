@@ -4,10 +4,8 @@ using AutoService.Services;
 
 namespace AutoService.Forms
 {
-    // Автомобили: преглед, търсене по рег. номер, добавяне, редакция, изтриване.
     public class CarsForm : UserControl
     {
-        // Главният прозорец слуша за това събитие и отваря екрана с ремонти.
         public event Action<int>? RepairsRequested;
 
         private readonly CarService _service = new();
@@ -119,7 +117,6 @@ namespace AutoService.Forms
             _txtPlate.Focus();
         }
 
-        // Чете полетата и ги превръща в Car. При грешно число хвърля AppException.
         private Car ReadForm()
         {
             if (_cmbClient.SelectedValue is not int clientId)
@@ -189,7 +186,6 @@ namespace AutoService.Forms
             }
         }
 
-        // Иска от главния прозорец да покаже ремонтите на избрания автомобил.
         private void OpenRepairs()
         {
             var selected = SelectedRow;

@@ -4,7 +4,6 @@ using AutoService.Services;
 
 namespace AutoService.Forms
 {
-    // Клиенти: преглед, търсене, добавяне, редакция, изтриване.
     public class ClientsForm : UserControl
     {
         private readonly ClientService _service = new();
@@ -17,7 +16,6 @@ namespace AutoService.Forms
 
         public ClientsForm()
         {
-            // Горна лента: търсене
             var top = UiHelper.CreateBar();
             top.Controls.Add(UiHelper.BarLabel("Търсене (име или телефон):"));
             UiHelper.BarItem(top, _txtSearch, 220);
@@ -36,7 +34,6 @@ namespace AutoService.Forms
                 }
             };
 
-            // Долу: полета за въвеждане и бутони
             var fields = UiHelper.CreateFieldGrid();
             UiHelper.AddField(fields, "Име:", _txtName, 0, 0);
             UiHelper.AddField(fields, "Телефон:", _txtPhone, 2, 0);
@@ -48,7 +45,6 @@ namespace AutoService.Forms
             UiHelper.BarButton(buttons, "Запази промени", (s, e) => OnSave());
             UiHelper.BarButton(buttons, "Изтрий", (s, e) => OnDelete());
 
-            // Редът на добавяне има значение: последното добавено се закача първо.
             Controls.Add(_grid);
             Controls.Add(fields);
             Controls.Add(buttons);

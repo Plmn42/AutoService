@@ -7,7 +7,6 @@ namespace AutoService.Services
 {
     public class ClientService
     {
-        // Търсене по име или телефон. Празен текст = всички клиенти.
         public List<ClientRow> Search(string? text)
         {
             using var db = new AppDbContext();

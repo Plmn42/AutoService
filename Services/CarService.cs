@@ -6,11 +6,9 @@ namespace AutoService.Services
 {
     public class CarService
     {
-        // Маха интервали/тирета и прави буквите главни, за да е номерът винаги в един формат.
         public static string NormalizePlate(string? plate) =>
             new string((plate ?? "").Where(char.IsLetterOrDigit).ToArray()).ToUpperInvariant();
 
-        // Търсене по регистрационен номер (част от номера също върши работа).
         public List<CarRow> Search(string? plate)
         {
             using var db = new AppDbContext();

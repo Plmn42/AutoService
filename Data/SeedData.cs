@@ -2,7 +2,6 @@ using AutoService.Models;
 
 namespace AutoService.Data
 {
-    // Тестови данни. Попълват се само ако таблицата Clients е празна.
     public static class SeedData
     {
         public static void Seed(AppDbContext db)
@@ -17,7 +16,7 @@ namespace AutoService.Data
             var c3 = new Client { FullName = "Георги Димитров", Phone = "0899 345 678", Email = null };
             var c4 = new Client { FullName = "Елена Стоянова", Phone = "0888 456 789", Email = "elena.s@example.com" };
             var c5 = new Client { FullName = "Николай Колев", Phone = "0878 567 890", Email = "n.kolev@example.com" };
-            var c6 = new Client { FullName = "Петър Иванов", Phone = "0887 678 901", Email = null }; // без коли - може да се изтрие
+            var c6 = new Client { FullName = "Петър Иванов", Phone = "0887 678 901", Email = null };
             db.Clients.AddRange(c1, c2, c3, c4, c5, c6);
 
             var car1 = new Car { Client = c1, PlateNumber = "CB1234AB", Make = "Opel", Model = "Astra", Year = 2012, Mileage = 185000 };
